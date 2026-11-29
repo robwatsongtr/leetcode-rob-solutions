@@ -182,6 +182,7 @@ class Nry_Tree:
 
         dfs(self.root)
         return leaf_nodes 
+    
 
     # finding path: backtracking with a stack 
     def find_path(self, val) -> list[NryNode] | None:
