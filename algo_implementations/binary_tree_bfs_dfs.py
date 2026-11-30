@@ -1,7 +1,7 @@
 from collections import deque
 
 class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
+    def __init__(self, val, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
@@ -26,15 +26,13 @@ class Binary_Tree:
                 if current.left is None:
                     current.left = new_node
                     return self 
-                else:
-                    current = current.left
+                current = current.left
 
             elif val > current.val:
                 if current.right is None:
                     current.right = new_node
                     return self
-                else:
-                    current = current.right 
+                current = current.right 
 
     # essentially a BFS but in 'reverse'. NOT BST!! Just balanced.
     def insert_balanced(self, val):
@@ -109,13 +107,14 @@ class Binary_Tree:
     def DFS_preorder_nohelper(self, root, result=None):
         if result is None:
             result = []
+            
+        if root is None:
+            return
 
         result.append(root.val)
         
-        if root.left:
-            self.DFS_preorder_nohelper(root.left, result)
-        if root.right:
-            self.DFS_preorder_nohelper(root.right, result)
+        self.DFS_preorder_nohelper(root.left, result)
+        self.DFS_preorder_nohelper(root.right, result)
 
         return result 
 

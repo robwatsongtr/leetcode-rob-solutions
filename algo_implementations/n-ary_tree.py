@@ -1,9 +1,10 @@
 from collections import deque
 
 class NryNode:
-    def __init__(self, val):
+    def __init__(self, val, children=None):
         self.val = val 
-        self.children = []
+        # guard against a shared list because Python builds a default once
+        self.children = children if children is not None else []
 
     def __repr__(self):
         return f"Node('{self.val}')"
